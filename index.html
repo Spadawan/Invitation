@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitation chill</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7efe7;
+      font-family: Arial, sans-serif;
+      color: #2d2520;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 480px;
+      background: #fffaf5;
+      border-radius: 28px;
+      padding: 36px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .yes {
+      background: #d7bfa8;
+      color: white;
+    }
+
+    .maybe {
+      background: #efe1d4;
+      color: #2d2520;
+    }
+
+    .answer {
+      margin-top: 24px;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+
+    .answer.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Invitation officielle à chiller 🛋️</h1>
+    <p>
+      Ça te dirait de passer à la maison un soir ?  
+      Version 100% amicale : snacks, papotage, musique, peut-être un film,
+      et zéro pression.
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="reply('yes')">Grave partant(e)</button>
+      <button class="maybe" onclick="reply('maybe')">Je check mon planning</button>
+    </div>
+
+    <div id="answer" class="answer"></div>
+  </div>
+
+  <script>
+    function reply(type) {
+      const answer = document.getElementById("answer");
+
+      if (type === "yes") {
+        answer.textContent = "Parfait. Je prépare les snacks 😄";
+      } else {
+        answer.textContent = "Aucune pression, l’invitation reste ouverte 🙂";
+      }
+
+      answer.classList.add("show");
+    }
+  </script>
+</body>
+</html>
